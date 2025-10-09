@@ -56,7 +56,6 @@ function App() {
           justifyContent: 'center',
           alignItems: 'center',
           minHeight: '100vh',
-          background: 'linear-gradient(to bottom right, #0D47A1, #8E24AA)',
         }}
       >
         <Paper
@@ -65,17 +64,18 @@ function App() {
             background: 'rgba(255, 255, 255, 0.15)',
             backdropFilter: 'blur(10px)',
             color: '#FFFFFF',
-            padding: 4,
+            padding: { xs: 3, sm: 4 },
             textAlign: 'center',
-            width: { xs: '90%', sm: 500 }, 
+            width: { xs: '90%', sm: 500 },
             borderRadius: 3,
             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)',
-            mx: { xs: 2, sm: 0 }, 
-            my: { xs: 2, sm: 0 }, 
+            mx: { xs: 2, sm: 0 },
+            my: { xs: 2, sm: 0 },
           }}
         >
           <form onSubmit={handleSearch}>
             <h1 style={{ fontSize: 'clamp(1.5rem, 5vw, 2rem)' }}>Know Your Weather</h1>
+
             <Box sx={{ display: 'flex', justifyContent: 'center', mb: 2 }}>
               <input
                 type="text"
@@ -89,6 +89,7 @@ function App() {
                   borderTopLeftRadius: '5px',
                   borderBottomLeftRadius: '5px',
                   fontSize: '1rem',
+                  outline: 'none',
                 }}
               />
               <button
@@ -96,8 +97,8 @@ function App() {
                 style={{
                   padding: '12px 20px',
                   flex: 1,
-                  border: 'none',
-                  background: 'linear-gradient(to right, #087aecff, #aa2489ff)',
+                  border: '1px solid #fff',
+                  background: 'linear-gradient(to right, #1976D2, #8E24AA)',
                   color: '#fff',
                   cursor: 'pointer',
                   fontWeight: 'bold',
@@ -105,15 +106,14 @@ function App() {
                   borderBottomRightRadius: '5px',
                   fontSize: '1rem',
                   transition: 'all 0.3s ease',
-                  border: '1px solid #fff',
                 }}
                 onMouseOver={(e) =>
-                (e.target.style.background =
-                  'linear-gradient(to right, #7B1FA2, #1976D2)')
+                  (e.target.style.background =
+                    'linear-gradient(to right, #1565C0, #7B1FA2)')
                 }
                 onMouseOut={(e) =>
-                (e.target.style.background =
-                  'linear-gradient(to right, #1976D2, #8E24AA)')
+                  (e.target.style.background =
+                    'linear-gradient(to right, #1976D2, #8E24AA)')
                 }
               >
                 Search
@@ -140,7 +140,7 @@ function App() {
                 <p>feels like: {Math.round(weather.main.feels_like)}°C</p>
               </Box>
 
-              <Box sx={{ display: 'flex', justifyContent: 'space-around' }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap', gap: 1 }}>
                 <p>Humidity: {weather.main.humidity}%</p>
                 <p>Pressure: {weather.main.pressure} hPa</p>
                 <p>Wind Speed: {weather.wind.speed} km/h</p>
